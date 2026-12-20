@@ -64,3 +64,9 @@ tools/iwsh/out/
 tools/iwsh/Probe.java
 build/*.b64
 build/probe.dex
+
+# ---- 插件工程（plugin/*，独立 Gradle 项目）----
+plugin/*/.gradle/
+plugin/*/local.properties
+plugin/*/app/build/
+plugin/*/build/

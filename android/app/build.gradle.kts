@@ -45,6 +45,12 @@ android {
         versionName = flutter.versionName
     }
 
+    buildFeatures {
+        // 外部动作插件协议（IPluginProvider.aidl）需要 AIDL 编译；
+        // AGP 8 起默认关闭，必须显式打开。
+        aidl = true
+    }
+
     signingConfigs {
         if (hasSigningConfig) {
             create("release") {

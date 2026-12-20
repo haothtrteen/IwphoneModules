@@ -328,7 +328,13 @@ object WorkflowStore {
                 }
             }
 
-            else -> StepResult(false, "未知模块: $moduleId")
+            else -> {
+                // 内置模块都不匹配 → 交给外部动作插件（独立 APK，经 AIDL）。
+                // 没有任何插件提供这个 moduleId 时返回 null，保持原来的"未知模块"报错。
+                val pr = PluginManager.executeAction(ctx, moduleId, p)
+                if (pr == null) StepResult(false, "未知模块: $moduleId")
+                else StepResult(pr.ok, pr.message)
+            }
         }
     }
 

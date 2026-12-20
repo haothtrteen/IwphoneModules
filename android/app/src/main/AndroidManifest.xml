@@ -57,6 +57,11 @@
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
         </intent>
+        <!-- 外部动作插件：queryIntentServices 发现声明了该 action 的插件 Service。
+             不声明会被包可见性过滤，插件扫不到。 -->
+        <intent>
+            <action android:name="com.shellmgr.shell_manager.action.PLUGIN_PROVIDER" />
+        </intent>
     </queries>
 
     <application

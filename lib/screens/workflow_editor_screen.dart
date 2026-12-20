@@ -6,6 +6,7 @@ import '../services/app_catalog.dart';
 import '../services/app_prefs.dart';
 import '../services/module_catalog.dart';
 import '../services/monitor_service.dart';
+import '../services/plugin_service.dart';
 import '../services/trigger_catalog.dart';
 import '../theme/app_theme.dart';
 import '../widgets/back_icon_button.dart';
@@ -39,6 +40,10 @@ class _WorkflowEditorScreenState extends State<WorkflowEditorScreen> {
     // 应用级触发器的 key 里是包名，显示要靠应用清单；拉完再刷一次界面，
     // 否则会先显示成 com.tencent.mm 再跳成「微信」。
     AppCatalog.instance.load().then((_) {
+      if (mounted) setState(() {});
+    });
+    // 打开编辑器时刷新插件动作（30 秒缓存，通常直接命中缓存）。
+    PluginService.instance.load().then((_) {
       if (mounted) setState(() {});
     });
   }

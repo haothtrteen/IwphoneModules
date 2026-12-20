@@ -12,6 +12,7 @@ import 'screens/settings_screen.dart';
 import 'services/app_prefs.dart';
 import 'services/autostart_service.dart';
 import 'services/iwphone_service.dart';
+import 'services/plugin_service.dart';
 import 'services/storage_permission_service.dart';
 import 'services/webui_token.dart';
 import 'theme/app_theme.dart';
@@ -24,6 +25,8 @@ void main() async {
   await WebuiTokenManager.instance.init();
   // 主题 / 语言也要在首帧前就位，否则会先闪一下默认主题再跳变。
   await AppPrefs.instance.load();
+  // 外部动作插件：异步扫描已安装的插件 APK（不阻塞首帧；失败静默）。
+  PluginService.instance.load();
   // 使用系统自带的状态栏与导航栏，不再自绘 StatusBar（避免与系统 UI 重复）。
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   runApp(const ShellManagerApp());

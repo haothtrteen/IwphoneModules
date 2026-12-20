@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">IWPhone OCR 插件</string>
+    <string name="ocr_accessibility_label">IWPhone OCR 插件</string>
+    <string name="ocr_accessibility_desc">用于截取当前屏幕并识别文字、按识别结果点击。仅在你手动开启后生效。</string>
+</resources>

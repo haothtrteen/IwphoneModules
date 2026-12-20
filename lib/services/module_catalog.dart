@@ -6,7 +6,8 @@ import '../models/workflow.dart';
 /// 编辑器据此动态生成表单，宿主不认识具体模块也能编辑。
 /// 新增模块只需在这里加一条 + Kotlin WorkflowStore.executeStep 加一个分支。
 class ModuleCatalog {
-  static const List<ModuleDef> all = [
+  /// 内置动作（常量）。
+  static const List<ModuleDef> _builtin = [
     // ---------- 触发器（旧版：现已挪到工作流头部，仅保留给旧数据展示） ----------
     ModuleDef(
       id: 'trigger.event',
@@ -244,6 +245,19 @@ class ModuleCatalog {
       ],
     ),
   ];
+
+  /// 外部插件 APK 提供的动作（运行时由 PluginService 填入）。
+  static final List<ModuleDef> _external = <ModuleDef>[];
+
+  /// 全部动作：内置 + 外部插件。
+  static List<ModuleDef> get all => <ModuleDef>[..._builtin, ..._external];
+
+  /// 用插件清单替换外部动作列表（由 PluginService 调用）。
+  static void setExternal(List<ModuleDef> defs) {
+    _external
+      ..clear()
+      ..addAll(defs);
+  }
 
   static ModuleDef? find(String id) {
     for (final m in all) {

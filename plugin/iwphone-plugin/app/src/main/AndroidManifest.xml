@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:allowBackup="false"
+        android:icon="@android:drawable/ic_menu_camera"
+        android:label="@string/app_name"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- IWPhone 插件宿主通过该 Service 发现并绑定本插件（AIDL IPluginProvider） -->
+        <service
+            android:name=".PluginProviderService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.shellmgr.shell_manager.action.PLUGIN_PROVIDER" />
+            </intent-filter>
+            <meta-data
+                android:name="com.shellmgr.shell_manager.plugin.API_VERSION"
+                android:value="1" />
+        </service>
+
+        <!-- 截图 + 手势点击（takeScreenshot / dispatchGesture）。
+             用户必须手动在系统设置里开启本无障碍服务，否则 OCR 动作返回未开启提示。 -->
+        <service
+            android:name=".OcrAccessibilityService"
+            android:exported="false"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/ocr_accessibility_config" />
+        </service>
+    </application>
+</manifest>
